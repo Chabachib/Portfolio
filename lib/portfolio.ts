@@ -1,0 +1,82 @@
+// Edit your personal details and home-page content here.
+// Project descriptions live in lib/projects.ts.
+export const profile = {
+  name: 'Nouh Taha Chebchoub',
+  firstName: 'Nouh',
+  role: 'Applied AI Engineer',
+  location: 'Marrakech, Morocco',
+  email: 'nouhtahachebchoub@gmail.com',
+  siteUrl: 'https://nouhtahachebchoub.com',
+  resume: '/docs/CV.pdf',
+  github: 'https://github.com/Chabachib',
+  linkedin: 'https://linkedin.com/in/nouh-taha-chebchoub',
+  description: 'Applied AI engineer from Marrakech who builds machine learning systems and sees them through to production, from choosing the model to the API that serves it.',
+}
+
+export const hero = {
+  introduction: 'I’m an applied AI engineer from Marrakech. I build machine learning systems and see them through to production, from choosing the model to the API that serves it.',
+}
+
+// The places on the hero map. Positions come from lib/world-map.ts.
+export const places = [
+  { id: 'marrakech', name: 'Marrakech', detail: '', home: true, side: 'right' },
+  { id: 'friedrichshafen', name: 'Friedrichshafen', detail: 'DHBW, 2025', home: false, side: 'right' },
+  { id: 'riyadh', name: 'Saudi Arabia', detail: 'remote, 2025 to 2026', home: false, side: 'left' },
+] as const
+
+export const navigation = [
+  { id: 'about', label: 'About' },
+  { id: 'work', label: 'Work' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'contact', label: 'Contact' },
+]
+
+export const about = [
+  'I studied in Marrakech, with a bachelor’s in mathematics and IT and a master’s in data science from Cadi Ayyad University. Since then my work has taken me to DHBW in Friedrichshafen, on an electric vehicle’s digital twin, and remotely to Variable Data Co. in Saudi Arabia, where I built a Document AI system that cut insurance reporting from more than two days of manual work to under 15 minutes in client testing.',
+  'I like the part of machine learning that happens after the notebook: picking a model that fits the budget and the latency, serving it behind a clean API, and checking that it still behaves once actual documents and users arrive.',
+]
+
+export const tools = [
+  { label: 'Models', items: 'PyTorch, TensorFlow, scikit\u2011learn, Optuna, MLflow' },
+  { label: 'Serving', items: 'FastAPI, Docker, PostgreSQL, Redis, MinIO' },
+  { label: 'LLMs and documents', items: 'Gemini, LangChain, Milvus, Tesseract' },
+]
+
+export const experience = [
+  {
+    title: 'Data & AI Engineer', company: 'Variable Data Co.', place: 'Saudi Arabia, remote',
+    date: 'Jul 2025 to Aug 2026',
+    summary: 'Built and deployed the Document AI system for scanned and native insurance PDFs: OCR, LLM extraction and rule-based validation. I owned model selection, prompts, the API and the deployment.',
+  },
+  {
+    title: 'Data Scientist Intern', company: 'DHBW', place: 'Friedrichshafen, Germany',
+    date: 'Feb to Jul 2025',
+    summary: 'Simulated vehicle and battery data in CARLA for the eMule digital twin, about 840,000 records, extended the telemetry pipeline into InfluxDB and Grafana, and trained a PINN battery estimator.',
+  },
+  {
+    title: 'Machine Learning Engineer Intern', company: 'Cadi Ayyad University', place: 'Marrakech',
+    date: 'Nov 2024 to Mar 2025',
+    summary: 'Built the EEG feature pipeline and benchmarked CNN, GRU and BiLSTM models against classical classifiers for our paper in Sensors.',
+  },
+  {
+    title: 'Software Engineer Intern', company: 'Cadi Ayyad University', place: 'Marrakech',
+    date: 'Jul to Oct 2024',
+    summary: 'Built the BotanyTour Flutter app and its Flask and MongoDB backend, with OCR plaque scanning and French and English text-to-speech.',
+  },
+]
+
+export const education = [
+  { degree: 'Master’s in Data Science', school: 'Cadi Ayyad University', date: '2023 to 2025' },
+  { degree: 'Bachelor’s in Mathematics and IT', school: 'Cadi Ayyad University', date: '2020 to 2023' },
+]
+
+export const publications = [
+  { title: 'Enhancing EEG-based Emotion Detection with Hybrid Models', venue: 'Sensors (MDPI), 2025', url: 'https://doi.org/10.3390/s25061827' },
+  { title: 'Fostering Innovative Learning Through Augmented Reality', venue: 'Springer LNNS, 2025', url: 'https://doi.org/10.1007/978-3-031-94623-3_37' },
+]
+
+export const contact = {
+  title: 'If you have a model that needs to get out of the notebook and into production, write to me.',
+  description: 'Tell me what you are building and where it needs to run. If a form is not your thing, email works just as well.',
+  topics: ['A full-time role', 'A freelance project', 'A research collaboration', 'Something else'],
+}

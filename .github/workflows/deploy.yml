@@ -28,6 +28,12 @@ jobs:
       - run: npm ci
 
       - run: npm run build
+        env:
+          # Web3Forms access key for the contact form. Add it in the repository
+          # settings under Secrets and variables > Actions > Variables.
+          NEXT_PUBLIC_WEB3FORMS_KEY: ${{ vars.WEB3FORMS_KEY }}
+
+      - run: npm run verify
 
       - run: touch out/.nojekyll
 

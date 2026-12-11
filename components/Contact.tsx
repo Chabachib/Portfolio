@@ -1,37 +1,24 @@
-import { Doorway, Rosette, Star8 } from './Ornaments'
+import { contact, profile } from '@/lib/portfolio'
+import ContactForm from './ContactForm'
+import Footer from './Footer'
 
 export default function Contact() {
   return (
-    <section className="contact" id="contact">
-      <div className="stage contact-stage">
-        {/* olive branches reaching in from the screen corners toward the doorway's shoulders */}
-        <img className="contact-branch top-right" src="/assets/moroccan/olive.webp" alt="" width={800} height={510} loading="lazy" />
-        <img className="contact-branch bottom-left" src="/assets/moroccan/olive.webp" alt="" width={800} height={510} loading="lazy" />
-
-        <div className="doorway reveal">
-          <Doorway className="doorway-arch" />
-
-          <div className="doorway-content">
-            <Rosette size={56} />
-            <span className="eyebrow red">04 · Contact</span>
-            <h2 className="section-title green">
-              Salam — <em>let&apos;s talk.</em>
-            </h2>
-            <p>
-              Whether it&apos;s a job opportunity, a research idea, or just a question — drop me a message
-              and I&apos;ll get back to you.
-            </p>
-            <a className="btn btn-green" href="mailto:nouhtahachebchoub@gmail.com">nouhtahachebchoub@gmail.com</a>
-            <div className="contact-links">
-              <a href="https://linkedin.com/in/nouh-taha-chebchoub" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <Star8 size={10} />
-              <a href="https://github.com/Chabachib" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <Star8 size={10} />
-              <a href="/docs/CV.pdf" download="Nouh_Taha_CHEBCHOUB_CV.pdf">Download CV</a>
-            </div>
+    <section className="contact" id="contact" aria-labelledby="contact-title">
+      <div className="container contact-grid">
+        <div className="contact-copy">
+          <h2 id="contact-title">{contact.title}</h2>
+          <p>{contact.description}</p>
+          <a className="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <div className="contact-links">
+            <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href={profile.resume} target="_blank" rel="noopener noreferrer">Résumé (PDF)</a>
           </div>
         </div>
+        <ContactForm />
       </div>
+      <div className="container"><Footer /></div>
     </section>
   )
 }

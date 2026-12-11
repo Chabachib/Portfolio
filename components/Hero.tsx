@@ -1,62 +1,60 @@
-import Nav from './Nav'
-import { Divider, Star8 } from './Ornaments'
+import type { CSSProperties } from 'react'
+import { hero, places, profile } from '@/lib/portfolio'
+import { worldMap } from '@/lib/world-map'
 
-const A = '/assets/moroccan'
+type Point = readonly [number, number]
 
-// Cut-out portrait shown in front of the red arch. Set to e.g. '/assets/portrait/hero.webp' once the photo is ready.
-const HERO_PHOTO: string | null = null
+// A gentle curve from a to b, bowed to the left of the direction of travel.
+function arc([ax, ay]: Point, [bx, by]: Point) {
+  const dx = bx - ax, dy = by - ay
+  const length = Math.hypot(dx, dy)
+  const cx = (ax + bx) / 2 + (dy / length) * length * 0.3
+  const cy = (ay + by) / 2 - (dx / length) * length * 0.3
+  return `M${ax} ${ay}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${bx} ${by}`
+}
+
+function at([x, y]: Point): CSSProperties {
+  return { left: `${(x / worldMap.width) * 100}%`, top: `${(y / worldMap.height) * 100}%` }
+}
 
 export default function Hero() {
+  const home = worldMap.places.marrakech
+  const away = places.filter((place) => !place.home)
+
   return (
-    <header className="hero" id="top">
-      <img className="hero-corner" src={`${A}/corner.webp`} alt="" width={840} height={888} />
-      <div className="zellige-v hero-zellige-right" aria-hidden="true" />
-      <div className="zellige-v hero-zellige-left" aria-hidden="true" />
-      <img className="hero-lantern" src={`${A}/lantern.webp`} alt="" width={220} height={793} />
+    <section className="hero" id="top" aria-labelledby="hero-title">
+      <div className="hero-map" role="img" aria-label="World map with Morocco highlighted, and lines from Marrakech to Friedrichshafen in Germany and to Saudi Arabia, where I have worked">
+        <img src={worldMap.src} alt="" width={worldMap.width} height={worldMap.height} />
+        <svg viewBox={`0 0 ${worldMap.width} ${worldMap.height}`} aria-hidden="true">
+          {away.map((place) => <path key={place.id} className="map-arc" d={arc(home, worldMap.places[place.id])} />)}
+          {away.map((place) => {
+            const [x, y] = worldMap.places[place.id]
+            return <circle key={place.id} className="map-dot" cx={x} cy={y} r="4" />
+          })}
+          <circle className="map-dot is-home" cx={home[0]} cy={home[1]} r="5" />
+        </svg>
+        {places.map((place) => (
+          <p key={place.id} className={`map-label is-${place.side}${place.home ? ' is-home' : ''}`} style={at(worldMap.places[place.id])} aria-hidden="true">
+            <strong>{place.name}</strong>
+            {place.detail && <span>{place.detail}</span>}
+          </p>
+        ))}
+      </div>
+      <div className="hero-fade" aria-hidden="true" />
 
-      <div className="hero-inner">
-        <Nav />
-
-        <div className="hero-intro">
-          <h1 className="hero-name">
-            <span className="green">Nouh Taha</span>
-            <span className="red">Chebchoub</span>
-          </h1>
-          <Divider className="hero-divider" />
-
-          <div className="hero-about" id="about">
-            <h2 className="eyebrow red">About</h2>
-            <p>
-              I&apos;m an Applied AI / ML Engineer &amp; Data Scientist from Marrakech, building ML systems at the
-              intersection of physics, data and real-world impact
-              <span className="desktop-only"> — published in Sensors (MDPI) and Springer LNNS</span>.
-            </p>
-          </div>
-
-          <div className="hero-actions">
-            <a className="btn btn-green" href="#work">View my work</a>
-            <a className="btn btn-outline-red" href="/docs/CV.pdf" download="Nouh_Taha_CHEBCHOUB_CV.pdf">Download CV</a>
-          </div>
-
-          <ul className="hero-stats">
-            <li>2 Years</li>
-            <li aria-hidden="true"><Star8 size={12} /></li>
-            <li>2 Publications</li>
-            <li aria-hidden="true"><Star8 size={12} /></li>
-            <li>5+ Shipped systems</li>
-          </ul>
+      <div className="hero-copy">
+        <h1 id="hero-title">Nouh Taha<br />Chebchoub</h1>
+        <p>{hero.introduction}</p>
+        <div className="hero-actions">
+          <a className="button" href="#contact">Write to me</a>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
-
-        <div className="hero-arch">
-          <img className="hero-arch-img" src={`${A}/arch.webp`} alt="" width={974} height={1458} />
-          {HERO_PHOTO && <img className="hero-photo" src={HERO_PHOTO} alt="Nouh Taha CHEBCHOUB" />}
-        </div>
-
-        <img className="hero-koutoubia" src={`${A}/koutoubia.webp`} alt="" width={400} height={583} />
       </div>
 
-      {/* rooted behind the right zellige strip, growing in from the bottom-right edge */}
-      <img className="hero-blossom" src={`${A}/blossom.webp`} alt="" width={940} height={1021} />
-    </header>
+      <div className="hero-portrait">
+        <img src="/assets/portrait/portrait.jpeg" alt="Nouh Taha Chebchoub in profile, wearing round glasses, lit from one side against a black background" width={1438} height={1723} fetchPriority="high" />
+      </div>
+    </section>
   )
 }

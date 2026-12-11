@@ -1,0 +1,137 @@
+// Builds the hero world map as a static SVG from Natural Earth data
+// (world-atlas countries-50m TopoJSON, public domain). No dependencies.
+//
+//   node scripts/build-world-map.mjs
+//
+// Writes public/assets/map/world.svg and lib/world-map.ts (the map's size
+// and the projected position of each place, for the arcs and labels).
+//
+// Projection: Equal Earth. Only the window the hero shows is kept (CROP),
+// Antarctica is dropped, and Morocco is drawn as one shape including the
+// Sahara region (ids 504 and 732), with class "home".
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { dirname } from 'node:path'
+
+const INPUT = 'design/map/countries-50m.json'
+const SVG_OUTPUT = 'public/assets/map/world.svg'
+const TS_OUTPUT = 'lib/world-map.ts'
+
+const WIDTH = 2000 // width of the whole projected world, before cropping
+const CROP = { x0: 360, y0: 0, x1: 1720, y1: 720 } // in projected pixels
+const MIN_STEP = 1.8 // px; drop points closer than this to the previous one
+const HOME_IDS = new Set(['504', '732'])
+const SKIP_IDS = new Set(['010']) // Antarctica
+const LAT_MAX = 80
+
+const PLACES = {
+  marrakech: { lat: 31.63, lon: -7.99 },
+  friedrichshafen: { lat: 47.65, lon: 9.48 },
+  riyadh: { lat: 24.71, lon: 46.68 },
+}
+
+const A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796
+const M = Math.sqrt(3) / 2
+function equalEarth(lon, lat) {
+  const l = (lon * Math.PI) / 180
+  const t = Math.asin(M * Math.sin((lat * Math.PI) / 180))
+  const t2 = t * t, t6 = t2 * t2 * t2
+  const x = (l * Math.cos(t)) / (M * (A1 + 3 * A2 * t2 + t6 * (7 * A3 + 9 * A4 * t2)))
+  const y = t * (A1 + A2 * t2 + t6 * (A3 + A4 * t2))
+  return [x, y]
+}
+
+const X_MAX = equalEarth(180, 0)[0]
+const SCALE = WIDTH / (2 * X_MAX)
+const Y_TOP = equalEarth(0, LAT_MAX)[1]
+
+function project(lon, lat) {
+  const [x, y] = equalEarth(lon, lat)
+  return [(x + X_MAX) * SCALE - CROP.x0, (Y_TOP - y) * SCALE - CROP.y0]
+}
+
+const topo = JSON.parse(readFileSync(INPUT, 'utf8'))
+const [sx, sy] = topo.transform.scale
+const [tx, ty] = topo.transform.translate
+
+// Decode the delta-encoded, quantized arcs into lon/lat points.
+const arcs = topo.arcs.map(arc => {
+  let x = 0, y = 0
+  return arc.map(([dx, dy]) => { x += dx; y += dy; return [x * sx + tx, y * sy + ty] })
+})
+
+function ring(indexes) {
+  const points = []
+  for (const index of indexes) {
+    const arc = index < 0 ? [...arcs[~index]].reverse() : arcs[index]
+    points.push(...(points.length ? arc.slice(1) : arc))
+  }
+  return points
+}
+
+// Rings that cross the antimeridian (Russia, Fiji) jump from +180 to -180.
+// Cut them at each jump, join the pieces that lie on the same side, and
+// close each side as its own shape instead of drawing lines across the map.
+function splitAtAntimeridian(points) {
+  const pieces = [[]]
+  for (let i = 0; i < points.length; i++) {
+    if (i > 0 && Math.abs(points[i][0] - points[i - 1][0]) > 180) pieces.push([])
+    pieces.at(-1).push(points[i])
+  }
+  if (pieces.length === 1) return pieces
+  pieces[0] = [...pieces.pop(), ...pieces[0]] // the ring is closed
+  const east = pieces.filter(p => p[0][0] > 0).flat()
+  const west = pieces.filter(p => p[0][0] <= 0).flat()
+  return [east, west].filter(p => p.length > 2)
+}
+
+const width = CROP.x1 - CROP.x0
+const height = CROP.y1 - CROP.y0
+
+function ringPath(points) {
+  return splitAtAntimeridian(points).map(piece => {
+    const projected = piece.map(([lon, lat]) => project(lon, lat))
+    const xs = projected.map(p => p[0]), ys = projected.map(p => p[1])
+    const outside = Math.max(...xs) < -10 || Math.min(...xs) > width + 10 || Math.max(...ys) < -10 || Math.min(...ys) > height + 10
+    if (outside) return ''
+    let d = ''
+    let last = null
+    for (const [x, y] of projected) {
+      if (last && Math.hypot(x - last[0], y - last[1]) < MIN_STEP) continue
+      d += `${d ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`
+      last = [x, y]
+    }
+    return d.length > 20 ? d + 'Z' : ''
+  }).join('')
+}
+
+function geometryPath(geometry) {
+  const polygons = geometry.type === 'Polygon' ? [geometry.arcs] : geometry.type === 'MultiPolygon' ? geometry.arcs : []
+  return polygons.flatMap(polygon => polygon.map(indexes => ringPath(ring(indexes)))).join('')
+}
+
+const land = []
+const home = []
+for (const geometry of topo.objects.countries.geometries) {
+  if (SKIP_IDS.has(geometry.id)) continue
+  const d = geometryPath(geometry)
+  if (d) (HOME_IDS.has(geometry.id) ? home : land).push(d)
+}
+
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">
+<path fill="#D2D2CE" stroke="#ECECEA" stroke-width="0.8" stroke-linejoin="round" d="${land.join('')}"/>
+<path fill="#B3261E" d="${home.join('')}"/>
+</svg>
+`
+mkdirSync(dirname(SVG_OUTPUT), { recursive: true })
+writeFileSync(SVG_OUTPUT, svg)
+
+const places = Object.fromEntries(Object.entries(PLACES).map(([name, { lon, lat }]) => [name, project(lon, lat).map(v => +v.toFixed(1))]))
+writeFileSync(TS_OUTPUT, `// Generated by scripts/build-world-map.mjs. Do not edit by hand.
+export const worldMap = {
+  src: '/assets/map/world.svg',
+  width: ${width},
+  height: ${height},
+  places: ${JSON.stringify(places).replace(/"(\w+)":/g, '$1: ').replace(/,(?=\w)/g, ', ')},
+} as const
+`)
+console.log(JSON.stringify({ svg: SVG_OUTPUT, bytes: svg.length, width, height, places }))
