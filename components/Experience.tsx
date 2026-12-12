@@ -17,7 +17,7 @@ export default function Experience() {
             </li>
           ))}
         </ol>
-        <p className="timeline-resume"><a href={profile.resume} target="_blank" rel="noopener noreferrer">Download my résumé (PDF)</a></p>
+        <p className="timeline-resume"><a href={profile.resume} target="_blank" rel="noopener noreferrer">Download my resume (PDF)</a></p>
       </div>
     </section>
   )

@@ -60,7 +60,7 @@ export default function Nav({ home = true }: { home?: boolean }) {
         <Link className="wordmark" href={home ? '#top' : '/'}>{profile.name}</Link>
         <div className="nav-links">
           {links}
-          <a className="nav-resume" href={profile.resume} target="_blank" rel="noopener noreferrer">Résumé</a>
+          <a className="nav-resume" href={profile.resume} target="_blank" rel="noopener noreferrer">Resume</a>
         </div>
         <button className="menu-toggle" type="button" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(true)}>Menu</button>
       </nav>
@@ -72,7 +72,7 @@ export default function Nav({ home = true }: { home?: boolean }) {
         </div>
         <nav className="mobile-menu-links" aria-label="Mobile navigation">
           {links}
-          <a href={profile.resume} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Résumé</a>
+          <a href={profile.resume} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Resume</a>
         </nav>
       </dialog>
     </header>

@@ -13,7 +13,7 @@ export default function Contact() {
           <div className="contact-links">
             <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href={profile.resume} target="_blank" rel="noopener noreferrer">Résumé (PDF)</a>
+            <a href={profile.resume} target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
           </div>
         </div>
         <ContactForm />

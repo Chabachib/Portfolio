@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="footer-links">
         <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href={profile.resume} target="_blank" rel="noopener noreferrer">Résumé</a>
+        <a href={profile.resume} target="_blank" rel="noopener noreferrer">Resume</a>
       </div>
     </footer>
   )
