@@ -6,6 +6,7 @@ A single-page Next.js portfolio, exported as static files for GitHub Pages. The 
 - black diagonal bands, the first one holding my portrait
 - project panels that open on hover
 - an experience timeline
+- Josefin Sans for the name, wordmark and navigation, Poppins for everything else (both Google Fonts, loaded with next/font in `app/layout.tsx`)
 - a contact form that sends through Web3Forms
 
 ## Run locally
@@ -25,7 +26,7 @@ Open the Local URL printed by Next.js. Changes appear as you save files.
 | Projects (title, description, image, links) | `lib/projects.ts` |
 | Colours, type sizes, layout | `app/globals.css` (the `:root` block holds the palette) |
 | Portrait | `public/assets/portrait/portrait.jpeg` |
-| Résumé | `public/docs/CV.pdf` |
+| Resume | `public/docs/CV.pdf` |
 | Page title and search/share metadata | `app/layout.tsx` |
 | Browser icon and social preview | `app/icon.svg`, `app/opengraph-image.png` |
 

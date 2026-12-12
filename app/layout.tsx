@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import { Josefin_Sans, Poppins } from 'next/font/google'
 import './globals.css'
 import { profile } from '@/lib/portfolio'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
+const poppins = Poppins({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], variable: '--font-body', display: 'swap' })
+// Display face for the name, wordmark and navigation.
+const josefin = Josefin_Sans({ subsets: ['latin'], weight: ['600', '700'], variable: '--font-display-face', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
@@ -21,7 +23,7 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, them
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${poppins.variable} ${josefin.variable}`}>
       <body><a href="#main-content" className="skip-link">Skip to content</a>{children}</body>
     </html>
   )
