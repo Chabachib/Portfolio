@@ -54,7 +54,7 @@ export const toolGroups: { label: string; items: Tool[] }[] = [
       { name: 'TensorFlow', icon: 'tensorflow' },
       { name: 'Keras', icon: 'keras' },
       { name: 'scikit\u2011learn', icon: 'scikitlearn' },
-      { name: 'Hugging Face Transformers' },
+      { name: 'Hugging Face Transformers', icon: 'huggingface' },
       { name: 'Optuna', icon: 'optuna' },
     ],
   },
@@ -70,7 +70,7 @@ export const toolGroups: { label: string; items: Tool[] }[] = [
       { name: 'Milvus', icon: 'milvus' },
       { name: 'OpenCV', icon: 'opencv' },
       { name: 'YOLO', icon: 'yolo' },
-      { name: 'Google Document AI' },
+      { name: 'Google Document AI', icon: 'googlecloud' },
       { name: 'Tesseract OCR', icon: 'text-recognition' },
     ],
   },
@@ -85,7 +85,7 @@ export const toolGroups: { label: string; items: Tool[] }[] = [
       { name: 'PostgreSQL', icon: 'postgresql' },
       { name: 'MongoDB', icon: 'mongodb' },
       { name: 'Redis', icon: 'redis' },
-      { name: 'Pydantic' },
+      { name: 'Pydantic', icon: 'pydantic' },
       { name: 'SQLAlchemy and Alembic' },
       { name: 'SlowAPI' },
     ],
@@ -93,9 +93,9 @@ export const toolGroups: { label: string; items: Tool[] }[] = [
   {
     label: 'Frontend',
     items: [
-      { name: 'Next.js' },
-      { name: 'React' },
-      { name: 'TypeScript' },
+      { name: 'Next.js', icon: 'nextdotjs' },
+      { name: 'React', icon: 'react' },
+      { name: 'TypeScript', icon: 'typescript' },
     ],
   },
   {
@@ -110,7 +110,7 @@ export const toolGroups: { label: string; items: Tool[] }[] = [
       { name: 'Oracle Cloud', icon: 'oracle' },
       { name: 'Grafana', icon: 'grafana' },
       { name: 'Prometheus', icon: 'prometheus' },
-      { name: 'Ruff' },
+      { name: 'Ruff', icon: 'ruff' },
     ],
   },
 ]
