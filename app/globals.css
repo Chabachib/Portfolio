@@ -93,8 +93,17 @@ h2 { color: var(--ink); font-size: clamp(1.875rem, 2.78vw, 2.5rem); font-weight:
 /* About */
 .about { padding-top: clamp(60px, 7vw, 100px); }
 .about-text { display: grid; gap: 1.5em; color: var(--text); font-size: clamp(1rem, 1.18vw, 1.0625rem); line-height: 1.75; }
-.tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 48px; color: #555; font-size: 0.9375rem; line-height: 1.6; }
-.tools dt { color: var(--muted); }
+/* Icons: a one-colour SVG used as a mask, painted in the text colour */
+.icon { display: inline-block; flex: none; width: 1.15em; height: 1.15em; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.with-icon { display: inline-flex; align-items: center; gap: 0.5em; }
+
+/* Tools and technologies */
+.tools { padding-top: 0; }
+.tool-groups { display: grid; gap: 36px; }
+.tool-group h3 { color: var(--muted); font-size: 0.9375rem; font-weight: 500; }
+.tool-group ul { display: flex; flex-wrap: wrap; gap: 16px 30px; margin-top: 14px; }
+.tool-group li { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-size: 1rem; font-weight: 500; white-space: nowrap; }
+.tool-group .icon { width: 22px; height: 22px; }
 
 /* Selected work: a black band with slanted edges */
 .work { position: relative; padding-block: calc(var(--slant) + 60px) calc(var(--slant) + 70px); background: var(--black); color: var(--paper); clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%); }
@@ -153,7 +162,7 @@ h2 { color: var(--ink); font-size: clamp(1.875rem, 2.78vw, 2.5rem); font-weight:
 .contact-grid { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 620px); justify-content: space-between; column-gap: 60px; align-items: start; }
 .contact h2 { color: var(--paper); font-size: clamp(1.75rem, 2.36vw, 2.125rem); letter-spacing: -0.025em; line-height: 1.25; }
 .contact-copy > p { margin-top: 36px; max-width: 440px; color: var(--on-dark-muted); font-size: 1.0625rem; line-height: 1.65; }
-.contact-email { display: inline-block; margin-top: 22px; color: var(--paper); font-size: 1.25rem; font-weight: 600; }
+.contact-email { display: inline-flex; margin-top: 22px; color: var(--paper); font-size: 1.25rem; font-weight: 600; }
 .contact-links { display: flex; gap: 26px; margin-top: 20px; color: var(--on-dark); }
 
 .contact-form { display: grid; gap: 40px; }
@@ -186,7 +195,7 @@ h2 { color: var(--ink); font-size: clamp(1.875rem, 2.78vw, 2.5rem); font-weight:
 .form-done .text-button { margin-top: 20px; }
 
 .footer { display: flex; align-items: center; justify-content: space-between; gap: 16px 40px; flex-wrap: wrap; margin-top: 100px; padding-block: 34px 40px; border-top: 1px solid #2A2A28; color: #8A8A87; font-size: 0.875rem; }
-.footer-links { display: flex; gap: 32px; color: var(--on-dark); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 12px 28px; color: var(--on-dark); }
 .footer-links a { text-decoration: none; }
 .footer-links a:hover { text-decoration: underline; }
 .footer-band { background: var(--black); }
@@ -200,7 +209,7 @@ h2 { color: var(--ink); font-size: clamp(1.875rem, 2.78vw, 2.5rem); font-weight:
 /* Tablet */
 @media (max-width: 1100px) {
   .split { grid-template-columns: 1fr; row-gap: 28px; }
-  .contact-grid { grid-template-columns: 1fr; row-gap: 64px; }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); row-gap: 64px; }
   .contact-copy { max-width: 620px; }
   .panels { height: 520px; gap: 14px; }
   .panel { flex-basis: 96px; }
@@ -228,7 +237,7 @@ h2 { color: var(--ink); font-size: clamp(1.875rem, 2.78vw, 2.5rem); font-weight:
   .hero-portrait { position: relative; inset: auto; height: 105vw; margin-top: 56px; clip-path: polygon(0 32%, 100% 0, 100% 100%, 0 100%); }
   .hero-portrait img { left: auto; right: -8vw; bottom: -2vw; width: 100vw; }
 
-  .tools { grid-template-columns: 1fr; gap: 16px; }
+  .tool-group ul { gap: 14px 24px; }
   .work-header { margin-bottom: 40px; }
   .panels { display: grid; height: auto; gap: 28px; }
   .panel { display: grid; border-radius: 6px; }
@@ -247,5 +256,6 @@ h2 { color: var(--ink); font-size: clamp(1.875rem, 2.78vw, 2.5rem); font-weight:
   .timeline-resume { text-align: left; padding-left: 34px; }
 
   .form-row, .topics { grid-template-columns: 1fr; }
+  .contact-email { max-width: 100%; font-size: clamp(0.8125rem, 4.2vw, 1.125rem); overflow-wrap: anywhere; }
   .footer { margin-top: 72px; }
 }

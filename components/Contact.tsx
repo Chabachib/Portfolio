@@ -1,4 +1,5 @@
-import { contact, profile } from '@/lib/portfolio'
+import { contact, linkIcons, profile } from '@/lib/portfolio'
+import Icon from './Icon'
 import ContactForm from './ContactForm'
 import Footer from './Footer'
 
@@ -9,11 +10,11 @@ export default function Contact() {
         <div className="contact-copy">
           <h2 id="contact-title">{contact.title}</h2>
           <p>{contact.description}</p>
-          <a className="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a className="contact-email with-icon" href={`mailto:${profile.email}`}><Icon src={linkIcons.email} />{profile.email}</a>
           <div className="contact-links">
-            <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href={profile.resume} target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
+            <a className="with-icon" href={profile.github} target="_blank" rel="noopener noreferrer"><Icon src={linkIcons.github} />GitHub</a>
+            <a className="with-icon" href={profile.linkedin} target="_blank" rel="noopener noreferrer"><Icon src={linkIcons.linkedin} />LinkedIn</a>
+            <a className="with-icon" href={profile.resume} target="_blank" rel="noopener noreferrer"><Icon src={linkIcons.resume} />Resume (PDF)</a>
           </div>
         </div>
         <ContactForm />

@@ -1,14 +1,19 @@
-import { profile } from '@/lib/portfolio'
+import { linkIcons, profile } from '@/lib/portfolio'
+import Icon from './Icon'
+
+// The year is set when the site is built, and every deploy rebuilds it.
+const year = new Date().getFullYear()
 
 export default function Footer() {
   return (
     <footer className="footer">
-      <p>Designed and built by {profile.firstName} in Marrakech.</p>
-      <div className="footer-links">
-        <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href={profile.resume} target="_blank" rel="noopener noreferrer">Resume</a>
-      </div>
+      <p>© {year} {profile.name}</p>
+      <ul className="footer-links">
+        <li><a className="with-icon" href={profile.github} target="_blank" rel="noopener noreferrer"><Icon src={linkIcons.github} />GitHub</a></li>
+        <li><a className="with-icon" href={profile.linkedin} target="_blank" rel="noopener noreferrer"><Icon src={linkIcons.linkedin} />LinkedIn</a></li>
+        <li><a className="with-icon" href={`mailto:${profile.email}`}><Icon src={linkIcons.email} />Email</a></li>
+        <li><a className="with-icon" href={profile.resume} target="_blank" rel="noopener noreferrer"><Icon src={linkIcons.resume} />Resume</a></li>
+      </ul>
     </footer>
   )
 }

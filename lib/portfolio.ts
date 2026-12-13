@@ -36,10 +36,66 @@ export const about = [
   'I like the part of machine learning that happens after the notebook: picking a model that fits the budget and the latency, serving it behind a clean API, and checking that it still behaves once actual documents and users arrive.',
 ]
 
-export const tools = [
-  { label: 'Models', items: 'PyTorch, TensorFlow, scikit\u2011learn, Optuna, MLflow' },
-  { label: 'Serving', items: 'FastAPI, Docker, PostgreSQL, Redis, MinIO' },
-  { label: 'LLMs and documents', items: 'Gemini, LangChain, Milvus, Tesseract' },
+// Icons for links. Files live in public/icons (see public/icons/README.md).
+export const linkIcons: Record<'github' | 'linkedin' | 'email' | 'resume', string> = {
+  github: '/icons/social/github.svg',
+  linkedin: '/icons/social/linkedin.svg',
+  email: '/icons/ui/mail.svg',
+  resume: '/icons/ui/file.svg',
+}
+
+// The tools section. `icon` is a file name in public/icons/tools, without .svg.
+type Tool = { name: string; icon?: string }
+export const toolGroups: { label: string; items: Tool[] }[] = [
+  {
+    label: 'Machine learning and deep learning',
+    items: [
+      { name: 'PyTorch', icon: 'pytorch' },
+      { name: 'TensorFlow', icon: 'tensorflow' },
+      { name: 'Keras', icon: 'keras' },
+      { name: 'scikit\u2011learn', icon: 'scikitlearn' },
+      { name: 'Optuna', icon: 'optuna' },
+    ],
+  },
+  {
+    label: 'LLMs, NLP and vision',
+    items: [
+      { name: 'LangChain', icon: 'langchain' },
+      { name: 'LangGraph', icon: 'langgraph' },
+      { name: 'Gemini', icon: 'googlegemini' },
+      { name: 'Milvus', icon: 'milvus' },
+      { name: 'OpenCV', icon: 'opencv' },
+      { name: 'YOLO', icon: 'yolo' },
+      { name: 'Tesseract OCR', icon: 'text-recognition' },
+    ],
+  },
+  {
+    label: 'Data',
+    items: [
+      { name: 'Python', icon: 'python' },
+      { name: 'SQL', icon: 'database' },
+      { name: 'PySpark', icon: 'apachespark' },
+      { name: 'pandas', icon: 'pandas' },
+      { name: 'NumPy', icon: 'numpy' },
+      { name: 'PostgreSQL', icon: 'postgresql' },
+      { name: 'MongoDB', icon: 'mongodb' },
+      { name: 'Redis', icon: 'redis' },
+    ],
+  },
+  {
+    label: 'Engineering and MLOps',
+    items: [
+      { name: 'FastAPI', icon: 'fastapi' },
+      { name: 'Docker', icon: 'docker' },
+      { name: 'Git', icon: 'git' },
+      { name: 'GitHub Actions', icon: 'githubactions' },
+      { name: 'MLflow', icon: 'mlflow' },
+      { name: 'MinIO', icon: 'minio' },
+      { name: 'Oracle Cloud', icon: 'oracle' },
+      { name: 'Grafana', icon: 'grafana' },
+      { name: 'Prometheus', icon: 'prometheus' },
+    ],
+  },
 ]
 
 export const experience = [

@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
-import { hero, places, profile } from '@/lib/portfolio'
+import { hero, linkIcons, places, profile } from '@/lib/portfolio'
+import Icon from './Icon'
 import { worldMap } from '@/lib/world-map'
 
 type Point = readonly [number, number]
@@ -47,8 +48,8 @@ export default function Hero() {
         <p>{hero.introduction}</p>
         <div className="hero-actions">
           <a className="button" href="#contact">Write to me</a>
-          <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a className="with-icon" href={profile.github} target="_blank" rel="noopener noreferrer"><Icon src={linkIcons.github} />GitHub</a>
+          <a className="with-icon" href={profile.linkedin} target="_blank" rel="noopener noreferrer"><Icon src={linkIcons.linkedin} />LinkedIn</a>
         </div>
       </div>
 
