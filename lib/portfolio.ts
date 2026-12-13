@@ -14,7 +14,7 @@ export const profile = {
 }
 
 export const hero = {
-  introduction: 'I’m an applied AI engineer from Marrakech. I build machine learning systems and see them through to production, from choosing the model to the API that serves it.',
+  introduction: 'I’m an applied AI engineer from Marrakech. I build machine learning systems and see them through to production, from choosing the model to the API that serves it. I’m available now and open to remote work.',
 }
 
 // The places on the hero map. Positions come from lib/world-map.ts.
@@ -32,7 +32,7 @@ export const navigation = [
 ]
 
 export const about = [
-  'I studied in Marrakech, with a bachelor’s in mathematics and IT and a master’s in data science from Cadi Ayyad University. Since then my work has taken me to DHBW in Friedrichshafen, on an electric vehicle’s digital twin, and remotely to Variable Data Co. in Saudi Arabia, where I built a Document AI system that cut insurance reporting from more than two days of manual work to under 15 minutes in client testing.',
+  'I studied in Marrakech, with a bachelor’s in mathematics and IT and a master’s in data science from Cadi Ayyad University. Since then my work has taken me to DHBW in Friedrichshafen, on an electric vehicle’s digital twin, and remotely to Variable Data Co. in Saudi Arabia, where I built a Document AI platform that cut insurance reporting from more than two days of manual work to 5 to 8 minutes, now in production at two brokerages.',
   'I like the part of machine learning that happens after the notebook: picking a model that fits the budget and the latency, serving it behind a clean API, and checking that it still behaves once actual documents and users arrive.',
 ]
 
@@ -54,6 +54,7 @@ export const toolGroups: { label: string; items: Tool[] }[] = [
       { name: 'TensorFlow', icon: 'tensorflow' },
       { name: 'Keras', icon: 'keras' },
       { name: 'scikit\u2011learn', icon: 'scikitlearn' },
+      { name: 'Hugging Face Transformers' },
       { name: 'Optuna', icon: 'optuna' },
     ],
   },
@@ -63,14 +64,18 @@ export const toolGroups: { label: string; items: Tool[] }[] = [
       { name: 'LangChain', icon: 'langchain' },
       { name: 'LangGraph', icon: 'langgraph' },
       { name: 'Gemini', icon: 'googlegemini' },
+      { name: 'Groq' },
+      { name: 'Sentence‑Transformers' },
+      { name: 'pgvector' },
       { name: 'Milvus', icon: 'milvus' },
       { name: 'OpenCV', icon: 'opencv' },
       { name: 'YOLO', icon: 'yolo' },
+      { name: 'Google Document AI' },
       { name: 'Tesseract OCR', icon: 'text-recognition' },
     ],
   },
   {
-    label: 'Data',
+    label: 'Data and backend',
     items: [
       { name: 'Python', icon: 'python' },
       { name: 'SQL', icon: 'database' },
@@ -80,6 +85,17 @@ export const toolGroups: { label: string; items: Tool[] }[] = [
       { name: 'PostgreSQL', icon: 'postgresql' },
       { name: 'MongoDB', icon: 'mongodb' },
       { name: 'Redis', icon: 'redis' },
+      { name: 'Pydantic' },
+      { name: 'SQLAlchemy and Alembic' },
+      { name: 'SlowAPI' },
+    ],
+  },
+  {
+    label: 'Frontend',
+    items: [
+      { name: 'Next.js' },
+      { name: 'React' },
+      { name: 'TypeScript' },
     ],
   },
   {
@@ -94,6 +110,7 @@ export const toolGroups: { label: string; items: Tool[] }[] = [
       { name: 'Oracle Cloud', icon: 'oracle' },
       { name: 'Grafana', icon: 'grafana' },
       { name: 'Prometheus', icon: 'prometheus' },
+      { name: 'Ruff' },
     ],
   },
 ]
@@ -101,8 +118,8 @@ export const toolGroups: { label: string; items: Tool[] }[] = [
 export const experience = [
   {
     title: 'Data & AI Engineer', company: 'Variable Data Co.', place: 'Saudi Arabia, remote',
-    date: 'Jul 2025 to Aug 2026',
-    summary: 'Built and deployed the Document AI system for scanned and native insurance PDFs: OCR, LLM extraction and rule-based validation. I owned model selection, prompts, the API and the deployment.',
+    date: 'Jul 2025 to Nov 2026',
+    summary: 'Built and shipped a Document AI platform for insurance brokers that reads native and scanned PDFs with OCR, Google Document AI and Gemini, checked by validation rules. A comparison report now takes 5 to 8 minutes instead of over two days, and the platform runs at two brokerages. I also owned the provider network matching, which brings 1,000 to 4,000 entries down to 800 to 1,500 unique providers, and the Excel, PowerPoint and Word reports in English and Arabic.',
   },
   {
     title: 'Data Scientist Intern', company: 'DHBW', place: 'Friedrichshafen, Germany',
@@ -112,7 +129,7 @@ export const experience = [
   {
     title: 'Machine Learning Engineer Intern', company: 'Cadi Ayyad University', place: 'Marrakech',
     date: 'Nov 2024 to Mar 2025',
-    summary: 'Built the EEG feature pipeline and benchmarked CNN, GRU and BiLSTM models against classical classifiers for our paper in Sensors.',
+    summary: 'Built the EEG feature pipeline and benchmarked CNN, GRU and BiLSTM models against classical classifiers for our paper in Sensors. The best model reached 94% accuracy.',
   },
   {
     title: 'Software Engineer Intern', company: 'Cadi Ayyad University', place: 'Marrakech',
