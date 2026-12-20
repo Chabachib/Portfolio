@@ -14,7 +14,7 @@ export const profile = {
 }
 
 export const hero = {
-  introduction: 'I’m an applied AI engineer from Marrakech. I build machine learning systems and see them through to production, from choosing the model to the API that serves it. I’m available now and open to remote work.',
+  introduction: 'I’m an applied AI engineer from Marrakech. I build machine learning systems and see them through to production, from choosing the model to the API that serves it.',
 }
 
 // The places on the hero map. Positions come from lib/world-map.ts.
@@ -87,7 +87,6 @@ export const toolGroups: { label: string; items: Tool[] }[] = [
       { name: 'Redis', icon: 'redis' },
       { name: 'Pydantic', icon: 'pydantic' },
       { name: 'SQLAlchemy and Alembic' },
-      { name: 'SlowAPI' },
     ],
   },
   {

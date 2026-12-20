@@ -15,7 +15,7 @@ export default function Work() {
   const lastPoint = useRef<{ x: number; y: number } | null>(null)
 
   useEffect(() => {
-    const media = window.matchMedia('(max-width: 820px)')
+    const media = window.matchMedia('(max-width: 1100px)')
     const onChange = () => setStacked(media.matches)
     onChange()
     media.addEventListener('change', onChange)
@@ -56,7 +56,7 @@ export default function Work() {
       <div className="container">
         <div className="split work-header">
           <h2 id="work-title">Selected work</h2>
-          <p>Five projects from university, internships and my own time. Open a panel to read about it and find the code or the paper.</p>
+          <p>Seven projects from university, internships and my own time. Open a panel to read about it. Some also link to the code or the paper.</p>
         </div>
         <ul className="panels" onPointerLeave={onPointerLeaveRow}>
           {projects.map((project, index) => {
@@ -83,13 +83,13 @@ export default function Work() {
                 <div className="panel-content" id={contentId} inert={!isOpen}>
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
-                  <div className="panel-links">
+                  {project.links.length > 0 && <div className="panel-links">
                     {project.links.map((link) => (
                       <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">
                         {link.url.includes('github.com') ? 'Code on GitHub' : link.label}
                       </a>
                     ))}
-                  </div>
+                  </div>}
                 </div>
               </li>
             )

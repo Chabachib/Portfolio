@@ -110,9 +110,9 @@ h2 { color: var(--ink); font-size: clamp(1.875rem, 2.78vw, 2.5rem); font-weight:
 .work h2 { color: var(--paper); }
 .work-header { align-items: start; margin-bottom: 64px; }
 .work-header p { max-width: 640px; color: var(--on-dark-muted); font-size: 1.0625rem; line-height: 1.65; }
-.panels { display: flex; gap: 20px; height: 560px; }
-/* Every panel keeps the same 130px basis; only flex-grow changes, so the row never overflows mid-animation. */
-.panel { position: relative; isolation: isolate; flex: 0 0 130px; min-width: 0; overflow: hidden; border-radius: 6px; background: #1A1A1A; transition: flex-grow 0.5s ease; }
+.panels { display: flex; gap: 14px; height: 560px; }
+/* Every panel keeps the same 84px basis; only flex-grow changes, so the row never overflows mid-animation. */
+.panel { position: relative; isolation: isolate; flex: 0 0 84px; min-width: 0; overflow: hidden; border-radius: 6px; background: #1A1A1A; transition: flex-grow 0.5s ease; }
 .panel.is-open { flex-grow: 1; }
 .panel-image { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
 /* Two shades that cross-fade: dark when closed, a bottom gradient for the text when open. */
@@ -206,13 +206,23 @@ h2 { color: var(--ink); font-size: clamp(1.875rem, 2.78vw, 2.5rem); font-weight:
 .not-found h1 { color: var(--ink); font-size: clamp(2.5rem, 5vw, 4.5rem); letter-spacing: -0.03em; line-height: 1.05; }
 .not-found p { max-width: 520px; font-size: 1.125rem; }
 
+/* Small laptops */
+@media (max-width: 1280px) {
+  .panels { gap: 10px; }
+  .panel { flex-basis: 64px; }
+}
+
 /* Tablet */
 @media (max-width: 1100px) {
   .split { grid-template-columns: 1fr; row-gap: 28px; }
   .contact-grid { grid-template-columns: minmax(0, 1fr); row-gap: 64px; }
   .contact-copy { max-width: 620px; }
-  .panels { height: 520px; gap: 14px; }
-  .panel { flex-basis: 96px; }
+  .panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); height: auto; gap: 44px 28px; }
+  .panel { display: block; background: none; }
+  .panel::before, .panel::after { display: none; }
+  .panel-image { position: static; height: 240px; }
+  .panel-content { position: static; padding: 22px 0 0; opacity: 1; background: var(--black); }
+  .panel-content h3 { font-size: 1.5rem; }
 }
 
 /* Phones */
@@ -239,12 +249,8 @@ h2 { color: var(--ink); font-size: clamp(1.875rem, 2.78vw, 2.5rem); font-weight:
 
   .tool-group ul { gap: 14px 24px; }
   .work-header { margin-bottom: 40px; }
-  .panels { display: grid; height: auto; gap: 28px; }
-  .panel { display: grid; border-radius: 6px; }
-  .panel::before, .panel::after { display: none; }
-  .panel-image { position: static; height: 200px; }
-  .panel-content { position: static; padding: 22px 0 0; opacity: 1; background: var(--black); }
-  .panel-content h3 { font-size: 1.5rem; }
+  .panels { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .panel-image { height: 200px; }
 
   .timeline { margin-top: 44px; }
   .timeline::before { left: 6px; bottom: 40px; }
