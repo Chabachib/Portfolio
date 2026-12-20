@@ -95,7 +95,7 @@ export const projects: Project[] = [
   {
     slug: 'self-driving-car', title: 'Self-Driving Car', subtitle: 'Lane following on a Raspberry Pi.',
     category: 'Applied AI', label: 'Computer vision · Robotics', theme: 'ochre',
-    image: { src: '/assets/self-driving-car.svg', alt: 'Drawing of a small car with a Raspberry Pi and a camera on a track, its lane lines marked in red', width: 1200, height: 900 },
+    image: { src: '/assets/self-driving-car.jpg', alt: 'Small home-built robot car with yellow wheels, a Raspberry Pi camera on a wire mast and an ultrasonic sensor', width: 600, height: 450 },
     description: 'A small car driven by a Raspberry Pi and a camera, built with friends in 2024. We drove it by joystick to record camera frames with their steering values, then tested two ways to keep it in its lane: steering from Canny edges and Hough lines, and a CNN that predicts the turn from each frame.',
     stack: ['Python', 'OpenCV', 'TensorFlow/Keras', 'Raspberry Pi', 'NumPy', 'Pygame'],
     metric: 'Raspberry Pi', metricLabel: 'Camera, motors and steering on one board',
@@ -112,7 +112,7 @@ export const projects: Project[] = [
   {
     slug: 'building-edge-detection', title: 'Urban Building Edge Detection', subtitle: 'Edge detection tuned by reinforcement learning.',
     category: 'Applied AI', label: 'Computer vision · Reinforcement learning', theme: 'ink',
-    image: { src: '/assets/building-edges.svg', alt: 'Drawing of a building facade, with only its edges shown on the right side', width: 1200, height: 900 },
+    image: { src: '/assets/building-edges.jpg', alt: 'Glass tower seen from below, its facade forming zig-zag lines against the sky', width: 640, height: 640 },
     description: 'A 2024 course project that finds building edges in street-level photos. A DQN agent built with PyTorch and Gym looks at each image’s brightness, contrast and texture, then picks the filter, contrast and threshold settings. It is rewarded when the result matches the reference edges.',
     stack: ['Python', 'PyTorch', 'OpenCV', 'Gym', 'scikit-image', 'Streamlit'],
     metric: 'DQN', metricLabel: 'Image settings chosen per photo',
